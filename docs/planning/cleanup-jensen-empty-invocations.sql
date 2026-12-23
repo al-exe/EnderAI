@@ -24,7 +24,7 @@ SELECT
     COALESCE(NULLIF(payload->>'prompt', ''), '(empty)') AS prompt_preview
 FROM metrics_event
 WHERE kind = 'document.consulted'
-  AND user_id = (SELECT id FROM "user" WHERE email = 'alexlee4190@gmail.com')
+  AND user_id = (SELECT id FROM "user" WHERE email = 'you@example.com')
   AND payload->>'specialist_slug' = 'jensen'
   AND (payload->>'prompt' IS NULL OR payload->>'prompt' = '')
   AND occurred_at > now() - interval '6 hours'
@@ -34,7 +34,7 @@ ORDER BY occurred_at DESC;
 --    (To abort instead, type ROLLBACK; at the psql prompt before COMMIT.)
 DELETE FROM metrics_event
 WHERE kind = 'document.consulted'
-  AND user_id = (SELECT id FROM "user" WHERE email = 'alexlee4190@gmail.com')
+  AND user_id = (SELECT id FROM "user" WHERE email = 'you@example.com')
   AND payload->>'specialist_slug' = 'jensen'
   AND (payload->>'prompt' IS NULL OR payload->>'prompt' = '')
   AND occurred_at > now() - interval '6 hours';

@@ -1373,7 +1373,7 @@ def seed_demo_metrics_for_user(session: Session, user: User) -> MetricsSeedResul
 
 
 def seed_demo_metrics_for_alex(
-    session: Session, *, email: str = "alexlee4190@gmail.com"
+    session: Session, *, email: str
 ) -> MetricsSeedResult:
     user = session.exec(select(User).where(User.email == email)).first()
     if user is None:

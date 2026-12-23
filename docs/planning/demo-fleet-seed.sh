@@ -22,13 +22,12 @@
 #                                                   proof — OPTIONAL, see note)
 #
 # Usage:
-#   bash demo-fleet-seed.sh                         # defaults to Alex's email
 #   bash demo-fleet-seed.sh --email you@example.com
 #   bash demo-fleet-seed.sh --skip-empty-cell       # profiles+docs+ledger only
 
 set -uo pipefail
 
-EMAIL="alexlee4190@gmail.com"
+EMAIL=""
 RUN_EMPTY_CELL=1
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -37,6 +36,8 @@ while [[ $# -gt 0 ]]; do
         *) echo "unknown arg: $1" >&2; exit 2 ;;
     esac
 done
+
+[[ -n "$EMAIL" ]] || { echo "--email is required" >&2; exit 2; }
 
 run() {
     echo

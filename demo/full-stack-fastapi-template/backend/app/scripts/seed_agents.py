@@ -1,7 +1,7 @@
 """Manual one-shot: seed TF-198 demo agent specialists.
 
 Do not import or run this from application startup, migrations, or deploy hooks.
-Usage: ``python -m app.scripts.seed_agents --email alexlee4190@gmail.com``.
+Usage: ``python -m app.scripts.seed_agents --email you@example.com``.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from app.models import User
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--email", default="alexlee4190@gmail.com")
+    parser.add_argument("--email", required=True, help="Account to seed")
     args = parser.parse_args()
 
     with Session(engine) as session:

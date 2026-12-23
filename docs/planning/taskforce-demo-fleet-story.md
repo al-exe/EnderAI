@@ -190,7 +190,7 @@ Helpers: [`demo-fleet-seed.sh`](./demo-fleet-seed.sh), [`demo-fleet-reset.sh`](.
 
 ### 7.0 One-time setup
 **A. Install the `/tf` skill:** `cd ~/dev/EnderAI && bash scripts/taskforce-skill/install.sh`.
-**B. Seed** (Render Shell, `cd /app/backend`): `bash /path/to/demo-fleet-seed.sh --email alexlee4190@gmail.com`.
+**B. Seed** (Render Shell, `cd /app/backend`): `bash /path/to/demo-fleet-seed.sh --email you@example.com`.
 Verify (Demo mode ON): Profiles 5 cards, Library Stripe docs, Ledger rows. Routing smoke:
 ```bash
 TASKFORCE_DEMO=1 ~/.claude/skills/tf/tf-discover.sh \

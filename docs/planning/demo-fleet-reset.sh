@@ -31,7 +31,7 @@
 
 set -uo pipefail
 
-USER_EMAIL="${TASKFORCE_DEMO_EMAIL:-alexlee4190@gmail.com}"
+USER_EMAIL="${TASKFORCE_DEMO_EMAIL:?Set TASKFORCE_DEMO_EMAIL to the demo account}"
 BACKEND_URL="${TASKFORCE_BACKEND_URL:-${ENDERAI_BACKEND_URL:-https://enderai-backend.onrender.com}}"
 TOKEN_FILE="${HOME}/.taskforce_mcp_token"
 LEGACY_TOKEN_FILE="${HOME}/.enderai_mcp_token"

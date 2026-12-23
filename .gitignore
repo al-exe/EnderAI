@@ -9,3 +9,11 @@ demo/full-stack-fastapi-template/.env
 
 # macOS
 .DS_Store
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
