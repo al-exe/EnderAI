@@ -30,7 +30,7 @@ set -uo pipefail
 
 TASKFORCE_REPO=/home/alexlee/dev/EnderAI
 FIX_BRANCH=fix/stripe-webhook-double-fulfillment
-USER_EMAIL=20894826+al-exe@users.noreply.github.com
+USER_EMAIL="${TASKFORCE_DEMO_EMAIL:?Set TASKFORCE_DEMO_EMAIL to the demo account}"
 
 echo "=== 1/3: reset demo worktree ==="
 git -C "$TASKFORCE_REPO" worktree prune
@@ -116,7 +116,7 @@ echo "  - Re-run pre-flight §B + §C from the demo script before recording"
 #       d = conn.execute(text("""
 #           DELETE FROM metrics_event
 #           WHERE kind = 'document.consulted'
-#             AND user_id = (SELECT id FROM "user" WHERE email = '20894826+al-exe@users.noreply.github.com')
+#             AND user_id = (SELECT id FROM "user" WHERE email = 'you@example.com')
 #             AND (payload->>'seeded') IS DISTINCT FROM 'true'
 #           RETURNING occurred_at, payload->>'session_id', is_demo
 #       """))
@@ -129,7 +129,7 @@ echo "  - Re-run pre-flight §B + §C from the demo script before recording"
 #                    WHERE section->>'anchor_id' != 'referenced-by'),
 #                   '[]'::jsonb
 #               )::json
-#           WHERE owner_id = (SELECT id FROM "user" WHERE email = '20894826+al-exe@users.noreply.github.com')
+#           WHERE owner_id = (SELECT id FROM "user" WHERE email = 'you@example.com')
 #             AND is_demo = true
 #             AND title IN (
 #                 'Stripe webhook idempotency strategy',

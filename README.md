@@ -29,3 +29,13 @@ Fixes become short notes the whole team can search, so the next agent, in any to
 **Try it:** [taskforce.tools](https://www.taskforce.tools) · [Quickstart](docs/user-guide/01-quickstart.md) · [User guide](docs/user-guide/README.md)
 
 **This repo** is the backend: the API (`demo/full-stack-fastapi-template/backend`), the hosted MCP server (`mcp/`), the agent hooks for Claude Code, Codex and Cursor (`scripts/`), and the product docs (`docs/`). The web app lives in [EnderAI-frontend](https://github.com/al-exe/EnderAI-frontend).
+
+## Backend at a glance
+
+The Python/FastAPI backend provides the Taskforce API, stores agent sessions and shared documents in PostgreSQL, and connects coding agents through hooks and a Model Context Protocol (MCP) server. The MCP server is written in TypeScript.
+
+- [Backend development and tests](demo/full-stack-fastapi-template/backend/README.md)
+- [MCP server](mcp/enderai-api-mcp/README.md)
+- [Agent hooks](scripts/taskforce-hooks/README.md)
+
+Configuration and credentials belong in your local environment or deployment secret manager. Do not commit API keys or real user data.
